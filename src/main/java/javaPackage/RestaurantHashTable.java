@@ -1,12 +1,13 @@
 package javaPackage;
 
-import java.util.ArrayList;
+
+import java.util.LinkedList;
 
 // Hash table (separate chaining). Key = location, value = restaurants in that location.
 public class RestaurantHashTable {
     private class Node {
         String key;
-        ArrayList<Restaurant> list = new ArrayList<Restaurant>();
+        LinkedList<Restaurant> list = new LinkedList<Restaurant>();
         Node next;
 
         Node(String key){
@@ -42,7 +43,7 @@ public class RestaurantHashTable {
         table[index] = created;
     }
 
-    public ArrayList<Restaurant> get(String location){
+    public LinkedList<Restaurant> get(String location){
         String key = location.trim().toLowerCase();
         Node n = table[hash(key)];
         while(n != null){
@@ -51,7 +52,7 @@ public class RestaurantHashTable {
             }
             n = n.next;
         }
-        return new ArrayList<Restaurant>();
+        return new LinkedList<Restaurant>();
     }
 
     public void clear(){

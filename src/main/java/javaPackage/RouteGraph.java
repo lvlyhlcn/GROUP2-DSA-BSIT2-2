@@ -1,6 +1,7 @@
 package javaPackage;
 
-import java.util.ArrayList;
+import java.util.LinkedList;
+
 
 // Weighted undirected graph (adjacency list). Nodes = locations, edges = routes in km.
 // Shortest route is found with Dijkstra's algorithm.
@@ -15,9 +16,9 @@ public class RouteGraph {
         }
     }
 
-    private ArrayList<String> keys = new ArrayList<String>();
-    private ArrayList<String> labels = new ArrayList<String>();
-    private ArrayList<ArrayList<Edge>> adjacency = new ArrayList<ArrayList<Edge>>();
+    private LinkedList<String> keys = new LinkedList<String>();
+    private LinkedList<String> labels = new LinkedList<String>();
+    private LinkedList<LinkedList<Edge>> adjacency = new LinkedList<LinkedList<Edge>>();
     private String lastPath = "-";
 
     private int indexOf(String name){
@@ -26,7 +27,7 @@ public class RouteGraph {
         if(i == -1){
             keys.add(key);
             labels.add(name.trim());
-            adjacency.add(new ArrayList<Edge>());
+            adjacency.add(new LinkedList<Edge>());
             i = keys.size() - 1;
         }
         return i;

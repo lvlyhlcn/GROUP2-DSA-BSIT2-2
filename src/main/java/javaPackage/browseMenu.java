@@ -3,7 +3,7 @@ package javaPackage;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
+import java.util.LinkedList;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
@@ -17,10 +17,10 @@ public class browseMenu extends JFrame implements ActionListener{
     private JTable tblMenu;
     private DefaultTableModel modelMenu;
     private JScrollPane scrollRestaurants, scrollMenu, scrollCart;
-    private ArrayList<Restaurant> found = new ArrayList<Restaurant>();
+    private LinkedList<Restaurant> found = new LinkedList<Restaurant>();
     private Restaurant selected = null;
-    private ArrayList<String> cartLines = new ArrayList<String>();
-    private ArrayList<Double> cartAmounts = new ArrayList<Double>();
+    private LinkedList<String> cartLines = new LinkedList<String>();
+    private LinkedList<Double> cartAmounts = new LinkedList<Double>();
     private double cartTotal = 0;
 
     browseMenu(){
@@ -187,8 +187,8 @@ public class browseMenu extends JFrame implements ActionListener{
         modelMenu.setRowCount(0);
         clearCart();
         updateEta();
-        for(int i = 0; i < found.size(); i++){
-            modelRestaurants.addElement(found.get(i).getName());
+        for(Restaurant r : found){
+            modelRestaurants.addElement(r.getName());
         }
         if(found.isEmpty()){
             JOptionPane.showMessageDialog(this, "No restaurants found in " + location + ".");
@@ -208,8 +208,7 @@ public class browseMenu extends JFrame implements ActionListener{
         selected = r;
         lblMenu.setText("Menu: " + r.getName());
         modelMenu.setRowCount(0);
-        for(int i = 0; i < r.getMenuItems().size(); i++){
-            MenuItem m = r.getMenuItems().get(i);
+        for(MenuItem m : r.getMenuItems()){
             modelMenu.addRow(new Object[]{m.getName(), String.format("%.2f", m.getPrice())});
         }
         if(r.getMenuItems().isEmpty()){
@@ -309,11 +308,11 @@ public class browseMenu extends JFrame implements ActionListener{
         }
         int eta = DataStore.calcEta(km);
         String items = "";
-        for(int i = 0; i < cartLines.size(); i++){
-            if(i > 0){
+        for(String line : cartLines){
+            if(!items.isEmpty()){
                 items += ";";
             }
-            items += cartLines.get(i);
+            items += line;
         }
         try{
             int orderId = DataStore.insert("INSERT INTO orders(customer_id, restaurant_id, order_items, total, status, urgent, eta_minutes) VALUES(?, ?, ?, ?, 'Pending', ?, ?)",

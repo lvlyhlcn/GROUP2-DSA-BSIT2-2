@@ -3,7 +3,7 @@ package javaPackage;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
+import java.util.LinkedList;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
@@ -84,7 +84,7 @@ public class orderQueueActivity extends JFrame implements ActionListener{
         try{
             DataStore.loadQueue();
             modelQueue.setRowCount(0);
-            ArrayList<Order> sorted = DataStore.orderQueue.toSortedList();
+            LinkedList<Order> sorted = DataStore.orderQueue.toSortedList();
             for(int i = 0; i < sorted.size(); i++){
                 Order o = sorted.get(i);
                 modelQueue.addRow(new Object[]{i + 1, o.getOrderId(), o.getCustomerName(), o.getRestaurantName(), o.getItemsText(),

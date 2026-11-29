@@ -1,12 +1,13 @@
 package javaPackage;
 
-import java.util.ArrayList;
+
+import java.util.LinkedList;
 
 public class Order {
     private int orderId;
     private int customerId;
     private int restaurantId;
-    private ArrayList<String> orderItems = new ArrayList<String>();
+    private LinkedList<String> orderItems = new LinkedList<String>();
     private String status;
     private double total;
     private boolean urgent;
@@ -39,7 +40,7 @@ public class Order {
     public int getOrderId(){ return orderId; }
     public int getCustomerId(){ return customerId; }
     public int getRestaurantId(){ return restaurantId; }
-    public ArrayList<String> getOrderItems(){ return orderItems; }
+    public LinkedList<String> getOrderItems(){ return orderItems; }
     public String getStatus(){ return status; }
     public double getTotal(){ return total; }
     public boolean isUrgent(){ return urgent; }

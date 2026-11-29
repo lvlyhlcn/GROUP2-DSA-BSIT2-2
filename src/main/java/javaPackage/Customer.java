@@ -1,6 +1,7 @@
 package javaPackage;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 public class Customer {
     private int id;
@@ -22,4 +23,8 @@ public class Customer {
     public void setName(String name){ this.name = name; }
     public void setAddress(String address){ this.address = address; }
     public void setOrderHistory(ArrayList<Order> orderHistory){ this.orderHistory = orderHistory; }
+
+    void setOrderHistory(LinkedList<Order> list) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }

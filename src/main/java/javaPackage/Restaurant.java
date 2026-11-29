@@ -1,12 +1,13 @@
 package javaPackage;
 
-import java.util.ArrayList;
+
+import java.util.LinkedList;
 
 public class Restaurant {
     private int id;
     private String name;
     private String location;
-    private ArrayList<MenuItem> menuItems = new ArrayList<MenuItem>();
+    private LinkedList<MenuItem> menuItems = new LinkedList<MenuItem>();
 
     public Restaurant(int id, String name, String location){
         this.id = id;
@@ -19,5 +20,5 @@ public class Restaurant {
     public int getId(){ return id; }
     public String getName(){ return name; }
     public String getLocation(){ return location; }
-    public ArrayList<MenuItem> getMenuItems(){ return menuItems; }
+    public LinkedList<MenuItem> getMenuItems(){ return menuItems; }
 }

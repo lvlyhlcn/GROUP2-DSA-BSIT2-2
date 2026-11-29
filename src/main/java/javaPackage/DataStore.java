@@ -5,7 +5,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
-import java.util.ArrayList;
+import java.util.LinkedList;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
@@ -85,7 +85,7 @@ public class DataStore {
     // ---------- Load data into the data structures ----------
     public static void loadRestaurants() throws Exception {
         restaurantTable.clear();
-        ArrayList<Restaurant> list = new ArrayList<Restaurant>();
+        LinkedList<Restaurant> list = new LinkedList<Restaurant>();
         try(Connection con = DBConnection.getConnection()){
             try(Statement st = con.createStatement();
                 ResultSet rs = st.executeQuery("SELECT id, name, location FROM restaurants ORDER BY id")){
@@ -94,8 +94,7 @@ public class DataStore {
                 }
             }
             try(PreparedStatement ps = con.prepareStatement("SELECT id, name, price FROM menu_items WHERE restaurant_id = ? ORDER BY id")){
-                for(int i = 0; i < list.size(); i++){
-                    Restaurant r = list.get(i);
+                for(Restaurant r : list){
                     ps.setInt(1, r.getId());
                     try(ResultSet rs = ps.executeQuery()){
                         while(rs.next()){
@@ -144,8 +143,8 @@ public class DataStore {
         return o;
     }
 
-    public static ArrayList<Order> getOrders(String status) throws Exception {
-        ArrayList<Order> list = new ArrayList<Order>();
+    public static LinkedList<Order> getOrders(String status) throws Exception {
+        LinkedList<Order> list = new LinkedList<Order>();
         String sql = ORDER_SQL;
         if(!status.equals("All")){
             sql += "WHERE o.status = ? ";
@@ -165,8 +164,8 @@ public class DataStore {
         return list;
     }
 
-    public static ArrayList<Order> getOrdersOfCustomer(int customerId) throws Exception {
-        ArrayList<Order> list = new ArrayList<Order>();
+    public static LinkedList<Order> getOrdersOfCustomer(int customerId) throws Exception {
+        LinkedList<Order> list = new LinkedList<Order>();
         try(Connection con = DBConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(ORDER_SQL + "WHERE o.customer_id = ? ORDER BY o.order_id DESC")){
             ps.setInt(1, customerId);

@@ -3,7 +3,7 @@ package javaPackage;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
+import java.util.LinkedList;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
@@ -197,10 +197,9 @@ public class customerAccountActivity extends JFrame implements ActionListener{
             return;
         }
         try{
-            ArrayList<Order> list = DataStore.getOrdersOfCustomer(DataStore.currentCustomer.getId());
+            LinkedList<Order> list = DataStore.getOrdersOfCustomer(DataStore.currentCustomer.getId());
             DataStore.currentCustomer.setOrderHistory(list);
-            for(int i = 0; i < list.size(); i++){
-                Order o = list.get(i);
+            for(Order o : list){
                 modelHistory.addRow(new Object[]{o.getOrderId(), o.getRestaurantName(), o.getItemsText(), String.format("%.2f", o.getTotal()), o.getStatus()});
             }
         }catch(Exception ex){

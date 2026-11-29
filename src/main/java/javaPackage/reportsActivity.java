@@ -3,7 +3,7 @@ package javaPackage;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
+import java.util.LinkedList;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
@@ -89,14 +89,13 @@ public class reportsActivity extends JFrame implements ActionListener{
 
     private void generateReport(){
         try{
-            ArrayList<Order> list = DataStore.getOrders(cmbStatus.getSelectedItem().toString());
+            LinkedList<Order> list = DataStore.getOrders(cmbStatus.getSelectedItem().toString());
             modelReport.setRowCount(0);
             double revenue = 0;
             double etaSum = 0;
             double actualSum = 0;
             int delivered = 0;
-            for(int i = 0; i < list.size(); i++){
-                Order o = list.get(i);
+            for(Order o : list){
                 String actual = "-";
                 if(o.getActualMinutes() >= 0){
                     actual = String.valueOf(o.getActualMinutes());

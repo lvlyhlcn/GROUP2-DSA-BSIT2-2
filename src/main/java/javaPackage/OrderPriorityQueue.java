@@ -1,10 +1,10 @@
 package javaPackage;
 
-import java.util.ArrayList;
+import java.util.LinkedList;
 
 // Priority queue (binary heap). Urgent orders first, then shortest estimated delivery time.
 public class OrderPriorityQueue {
-    private ArrayList<Order> heap = new ArrayList<Order>();
+    private LinkedList<Order> heap = new LinkedList<Order>();
 
     private boolean higher(Order a, Order b){
         if(a.isUrgent() != b.isUrgent()){
@@ -77,12 +77,12 @@ public class OrderPriorityQueue {
     public void clear(){ heap.clear(); }
 
     // Returns all orders in priority order without changing this queue
-    public ArrayList<Order> toSortedList(){
+    public LinkedList<Order> toSortedList(){
         OrderPriorityQueue copy = new OrderPriorityQueue();
         for(int i = 0; i < heap.size(); i++){
             copy.add(heap.get(i));
         }
-        ArrayList<Order> sorted = new ArrayList<Order>();
+        LinkedList<Order> sorted = new LinkedList<Order>();
         while(!copy.isEmpty()){
             sorted.add(copy.poll());
         }
